@@ -1,0 +1,24 @@
+# Shopify App Store Configuration — KlarPay Shield (2026-10 / Expiring Offline Tokens Ready)
+name = "KlarPay Shield: Dispute PDF"
+client_id = "REPLACE_WITH_SHOPIFY_PARTNER_CLIENT_ID"
+application_url = "https://klarpay-shield.onrender.com/console"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,read_fulfillments,read_customers"
+
+[auth]
+redirect_urls = [
+  "https://klarpay-shield.onrender.com/auth/shopify/callback"
+]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/shopify/uninstalled"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/webhooks/shopify/gdpr"

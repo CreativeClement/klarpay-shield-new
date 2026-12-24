@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: klarpay-shield
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: klarpay-sqlite-wal
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: KLARPAY_DB_PATH
+        value: "/data/klarpay_shield.db"
+      - key: KLARPAY_MASTER_KEY
+        generateValue: true
+      - key: APP_BASE_URL
+        sync: false
+      - key: SHOPIFY_API_KEY
+        sync: false
+      - key: SHOPIFY_API_SECRET
+        sync: false
